@@ -108,6 +108,17 @@ article.card .ph{display:block;width:100%;border:0;padding:0;cursor:pointer}
 .unf{height:260vh}.unf .stick{place-items:start center!important;top:72px!important;height:calc(100svh - 72px)!important;padding-top:8px}.unf .box{max-height:calc(100svh - 92px)}
 @media(max-width:560px){.unf .box{width:94vw;height:84svh}.unf .col{min-width:120px}.unf .col img{height:200px}.unf .cap{padding-inline:20px!important}}
 
+
+/* card carousel */
+.card .trk{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.card .trk::-webkit-scrollbar{display:none}
+.card .trk img{flex:0 0 100%;scroll-snap-align:center}
+.card .trk img.st{object-fit:contain;background:linear-gradient(#F6F1E9,#E2D8C9)}
+.card .dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.card .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.12);transition:width .25s}
+.card .dots i.on{width:18px;border-radius:3px;background:#fff}
+.card:hover .ph .trk img{transform:none}
+
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 nav.on{border-color:var(--line)}
@@ -351,7 +362,7 @@ let cur='Todas';
 const chips=document.getElementById('chips');
 const drawChips=()=>{chips.innerHTML=CATS.map(c=>`<button aria-pressed="${c==cur}" data-c="${c}">${c}<small>${c=='Todas'?P.length:P.filter(p=>p.cat==c).length}</small></button>`).join('')};
 const grid=document.getElementById('grid');
-const drawGrid=()=>{grid.innerHTML=P.filter(p=>cur=='Todas'||p.cat==cur).map((p,i)=>`<article class="card" style="animation-delay:${i*45}ms"><button class="ph" data-id="${p.id}" aria-label="Ver ${p.t}"><span class="bdg${/Últimas/.test(BADGE[p.id])?' hot':''}">${BADGE[p.id]||''}</span><img loading="lazy" src="img/${p.img[0]}.jpg" alt="${p.t}" style="object-position:center ${p.pos||'center'}">${p.img.length>1?`<span class="cnt">${p.img.length} fotos</span>`:''}<span class="go">${ic('arr')}</span></button><div class="meta"><div><span class="cat">${p.cat}</span><h3>${p.t}</h3></div><div class="pr">${short(p.p)}<small>${p.u?'c/u':'COP'}</small></div></div><div class="act"><a class="q" href="${wa(`Hola Christina, me interesa: ${p.t} (${money(p.p)}${p.u?' c/u':''}). ¿Sigue disponible?`)}" target="_blank" rel="noopener">${ic('wa')}Preguntar</a><button class="v" data-id="${p.id}">Ver detalles</button></div></article>`).join('')};
+const drawGrid=()=>{grid.innerHTML=P.filter(p=>cur=='Todas'||p.cat==cur).map((p,i)=>`<article class="card" style="animation-delay:${i*45}ms"><button class="ph" data-id="${p.id}" aria-label="Ver ${p.t}"><span class="bdg${/Últimas/.test(BADGE[p.id])?' hot':''}">${BADGE[p.id]||''}</span><span class="trk">${p.img.map((m,k)=>`<img loading="lazy" src="img/${m}.jpg" alt="${p.t}${k?' foto '+(k+1):''}" class="${m.startsWith('s_')?'st':''}" style="object-position:center ${p.pos||'center'}">`).join('')}</span>${p.img.length>1?`<span class="dots">${p.img.map((m,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}<span class="go">${ic('arr')}</span></button><div class="meta"><div><span class="cat">${p.cat}</span><h3>${p.t}</h3></div><div class="pr">${short(p.p)}<small>${p.u?'c/u':'COP'}</small></div></div><div class="act"><a class="q" href="${wa(`Hola Christina, me interesa: ${p.t} (${money(p.p)}${p.u?' c/u':''}). ¿Sigue disponible?`)}" target="_blank" rel="noopener">${ic('wa')}Preguntar</a><button class="v" data-id="${p.id}">Ver detalles</button></div></article>`).join('')};
 drawChips();drawGrid();
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;drawChips();drawGrid()});
 
@@ -393,6 +404,8 @@ if(!rm){addEventListener('scroll',ukick,{passive:true});addEventListener('resize
 
 const mbar=document.getElementById('mbar');new IntersectionObserver(([e])=>mbar.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector('.hero .ctas'));
 if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const l=new Lenis({lerp:.1,prevent:n=>!!n.closest('#stage,dialog')});const f=t=>{l.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href');if(t.length>1&&document.querySelector(t)){e.preventDefault();l.scrollTo(t,{offset:-76})}}))}
+
+document.addEventListener('scroll',e=>{const t=e.target;if(!t.classList||!t.classList.contains('trk'))return;const i=Math.round(t.scrollLeft/t.clientWidth);t.parentNode.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k==i))},true);
 window.openPiece=open;window.PIECES=P;
 addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>10),{passive:true});
 }
