@@ -105,7 +105,7 @@ article.card .ph{display:block;width:100%;border:0;padding:0;cursor:pointer}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .unf .cap>*{animation:up .9s cubic-bezier(.2,.8,.2,1) both}.unf .cap>*:nth-child(2){animation-delay:.12s}.unf .cap>*:nth-child(3){animation-delay:.24s}.unf .cap>*:nth-child(4){animation-delay:.4s}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
-.unf{height:260vh}.unf .stick{place-items:start center!important;top:72px!important;height:calc(100svh - 72px)!important;padding-top:8px}.unf .box{max-height:calc(100svh - 92px)}
+
 @media(max-width:560px){.unf .box{width:94vw;height:84svh}.unf .col{min-width:120px}.unf .col img{height:200px}.unf .cap{padding-inline:20px!important}}
 
 
@@ -118,6 +118,22 @@ article.card .ph{display:block;width:100%;border:0;padding:0;cursor:pointer}
 .card .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.12);transition:width .25s}
 .card .dots i.on{width:18px;border-radius:3px;background:#fff}
 .card:hover .ph .trk img{transform:none}
+
+
+/* loader */
+.unf{position:fixed!important;inset:0;z-index:200;height:100svh!important;background:#0F1C16;transition:transform 1s cubic-bezier(.76,0,.24,1),visibility 0s 1s}
+.unf .stick{position:relative!important;height:100svh!important;top:0!important}
+.unf.out{transform:translateY(-100%);visibility:hidden}
+.unf .box{max-height:none}
+body.lock{overflow:hidden}
+.ldr{display:flex;align-items:center;gap:14px;justify-content:center;margin:26px auto 0;max-width:340px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,238,230,.6)}
+.ldr span{font-variant-numeric:tabular-nums;color:var(--brass);min-width:3ch;text-align:right;letter-spacing:0;font-size:14px}
+.ldr span::after{content:"%"}
+.ldr i{flex:1;height:1px;background:rgba(243,238,230,.18);position:relative;overflow:hidden}
+.ldr b{position:absolute;inset:0;background:var(--brass);transform-origin:left;transform:scaleX(0)}
+.ldr small{display:none}
+.skip{position:absolute;right:20px;top:-60vh;display:none}
+.unf .scr{display:none}
 
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
@@ -235,7 +251,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 .unf .shade{position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 120px 160px -40px #13241D,inset 0 -120px 160px -40px #13241D,inset 160px 0 160px -60px #13241D,inset -160px 0 160px -60px #13241D}
 .unf .cap{position:absolute;z-index:3;left:0;right:0;bottom:0;padding-bottom:8vh!important;padding-top:120px!important;background:linear-gradient(transparent,rgba(19,36,29,.92) 55%);text-align:center;color:#F3EEE6;padding:0 16px}
 .unf .cap h2{font-size:clamp(36px,5.4vw,68px)}
-.unf .cap p{color:rgba(243,238,230,.78);margin:10px auto 0;max-width:460px}
+.unf .cap p{color:rgba(243,238,230,.78);margin:12px auto 0;max-width:620px}
 .unf .cap .hl{color:var(--brass)}
 @media(prefers-reduced-motion:reduce){.unf{height:auto}.unf .stick{position:relative}}
 /* 3D room */
@@ -275,19 +291,19 @@ html,body{overflow-x:clip}
 </head>
 <body>
 <div class="mbar" id="mbar"><a class="btn wa" id="mwa" href="#"><svg class="i"><use href="#wa"/></svg>Escribir a Christina</a><a class="btn tel" href="tel:+573108403201" aria-label="Llamar a Christina"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div>
-<div class="strip">Venta de colección · <b>últimas unidades</b></div>
+<div class="strip">Colección privada · <b>piezas únicas</b></div>
 <nav id="nav"><div class="wrap">
  <a class="logo" href="#top"><b>Home</b> Sale</a>
  <div class="links"><a href="#sala">Sala 3D</a><a href="#piezas">Piezas</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a></div>
  <a class="btn wa" id="navwa" href="#"><svg class="i"><use href="#wa"/></svg><span>WhatsApp</span></a>
 </div></nav>
 
-<section class="unf" id="unf" aria-label="Galería de las piezas"><div class="stick"><div class="box" id="ubox"><div class="persp"><div class="mat" id="umat"><div class="col"><img src="img/s_p18.jpg" alt=""><img src="img/s_p07.jpg" alt=""><img src="img/s_p17.jpg" alt=""><img src="img/s_p05.jpg" alt=""><img src="img/s_p12.jpg" alt=""><img src="img/s_p18.jpg" alt=""><img src="img/s_p07.jpg" alt=""><img src="img/s_p17.jpg" alt=""><img src="img/s_p05.jpg" alt=""><img src="img/s_p12.jpg" alt=""></div><div class="col"><img src="img/p08.jpg" alt=""><img src="img/p16.jpg" alt=""><img src="img/bar1.jpg" alt=""><img src="img/p13.jpg" alt=""><img src="img/p04.jpg" alt=""><img src="img/p08.jpg" alt=""><img src="img/p16.jpg" alt=""><img src="img/bar1.jpg" alt=""><img src="img/p13.jpg" alt=""><img src="img/p04.jpg" alt=""></div><div class="col"><img src="img/s_p15.jpg" alt=""><img src="img/s_p03.jpg" alt=""><img src="img/s_p14.jpg" alt=""><img src="img/s_p02.jpg" alt=""><img src="img/s_p15.jpg" alt=""><img src="img/s_p03.jpg" alt=""><img src="img/s_p14.jpg" alt=""><img src="img/s_p02.jpg" alt=""></div><div class="col"><img src="img/bar3.jpg" alt=""><img src="img/p01.jpg" alt=""><img src="img/p10.jpg" alt=""><img src="img/bar2.jpg" alt=""><img src="img/bar3.jpg" alt=""><img src="img/p01.jpg" alt=""><img src="img/p10.jpg" alt=""><img src="img/bar2.jpg" alt=""></div></div></div><div class="shade"></div><div class="cap"><span class="eyb" style="justify-content:center">Colección privada · Bogotá</span><h1 class="ih">Piezas que buscan <span class="hl serif">un nuevo hogar</span></h1><p>Granadillo, alabastro, vitral y hojilla de oro. Últimas unidades.</p><span class="scr">Desliza<i></i></span></div></div></div></section>
+<section class="unf" id="unf" aria-label="Galería de las piezas"><div class="stick"><div class="box" id="ubox"><div class="persp"><div class="mat" id="umat"><div class="col"><img src="img/s_p18.jpg" alt=""><img src="img/s_p07.jpg" alt=""><img src="img/s_p17.jpg" alt=""><img src="img/s_p05.jpg" alt=""><img src="img/s_p12.jpg" alt=""><img src="img/s_p18.jpg" alt=""><img src="img/s_p07.jpg" alt=""><img src="img/s_p17.jpg" alt=""><img src="img/s_p05.jpg" alt=""><img src="img/s_p12.jpg" alt=""></div><div class="col"><img src="img/p08.jpg" alt=""><img src="img/p16.jpg" alt=""><img src="img/bar1.jpg" alt=""><img src="img/p13.jpg" alt=""><img src="img/p04.jpg" alt=""><img src="img/p08.jpg" alt=""><img src="img/p16.jpg" alt=""><img src="img/bar1.jpg" alt=""><img src="img/p13.jpg" alt=""><img src="img/p04.jpg" alt=""></div><div class="col"><img src="img/s_p15.jpg" alt=""><img src="img/s_p03.jpg" alt=""><img src="img/s_p14.jpg" alt=""><img src="img/s_p02.jpg" alt=""><img src="img/s_p15.jpg" alt=""><img src="img/s_p03.jpg" alt=""><img src="img/s_p14.jpg" alt=""><img src="img/s_p02.jpg" alt=""></div><div class="col"><img src="img/bar3.jpg" alt=""><img src="img/p01.jpg" alt=""><img src="img/p10.jpg" alt=""><img src="img/bar2.jpg" alt=""><img src="img/bar3.jpg" alt=""><img src="img/p01.jpg" alt=""><img src="img/p10.jpg" alt=""><img src="img/bar2.jpg" alt=""></div></div></div><div class="shade"></div><div class="cap"><span class="eyb" style="justify-content:center">Home Sale · Bogotá</span><h1 class="ih">Una colección <span class="hl serif">de piezas únicas</span></h1><p>Reunida durante años: granadillo, alabastro, vitral y hojilla de oro.</p><div class="ldr"><span id="lpct">0</span><i><b id="lbar"></b></i><small>Abriendo la colección</small></div><button class="skip" id="lskip">Entrar</button></div></div></div></section>
 <header class="hero" id="top"><div class="wrap">
  <div>
   <span class="eyb">Colección privada · Bogotá</span>
   <h2 class="hh">Piezas de colección <span class="hl serif">para tu hogar</span></h2>
-  <p class="lead">Comedor en granadillo, mueble bar, lámparas de alabastro y vitral, espejo en hojilla de oro y piezas de servicio. Todo con precio negociable.</p>
+  <p class="lead">Una colección reunida durante años en una casa de Bogotá: comedor en granadillo, lámparas de alabastro y vitral, espejo en hojilla de oro y piezas de servicio. Cada una es única y su precio es negociable.</p>
   <div class="ctas"><a class="btn wa" id="herowa" href="#"><svg class="i"><use href="#wa"/></svg>Escribir a Christina</a><a class="btn ghost" href="#piezas">Ver piezas y precios</a></div>
   <a class="lnk" href="#sala">o recórrelas en una sala 3D →</a>
   <div class="stats"><div><b>12</b><span>piezas</span></div><div><b>6</b><span>categorías</span></div><div><b>$300 mil</b><span>desde</span></div></div>
@@ -344,7 +360,7 @@ const P=[
  {id:'bandejas',cat:'Servicio',t:'Bandejas en acero inoxidable',p:300000,u:1,img:['s_p02','s_p12','p13','p02','p12'],s:[['Redondas','3, de 55 cm de diámetro'],['Ovaladas','3: 46×55, 38×55 y 45×60 cm'],['Rectangular','1 con agarraderas, 54×38 cm']]},
  {id:'samovares',cat:'Servicio',t:'Samovares en acero',p:400000,u:1,img:['s_p17','p17'],s:[['Ovalados','2'],['Redondo','1'],['Material','Acero, con quemadores']]}
 ];
-const BADGE={comedor:'De colección',espejo:'De colección',mosaico:'Pieza única',plafon:'Pieza única',colgante:'Pieza única','vitral-techo':'Pieza única','vitral-mesa':'Pieza única','vitral-piso':'Pieza única',alabastro:'Últimas 2 unidades',bar:'Últimas unidades',bandejas:'Últimas unidades',samovares:'Últimas 3 unidades'};
+const BADGE={comedor:'Pieza única',espejo:'Pieza única',mosaico:'Pieza única',plafon:'Pieza única',colgante:'Pieza única','vitral-techo':'Pieza única','vitral-mesa':'Pieza única','vitral-piso':'Pieza única',alabastro:'De colección',bar:'De colección',bandejas:'De colección',samovares:'De colección'};
 const CATS=['Todas',...new Set(P.map(x=>x.cat))];
 const WA='https://wa.me/573108403201?text=';
 const wa=m=>WA+encodeURIComponent(m);
@@ -362,7 +378,7 @@ let cur='Todas';
 const chips=document.getElementById('chips');
 const drawChips=()=>{chips.innerHTML=CATS.map(c=>`<button aria-pressed="${c==cur}" data-c="${c}">${c}<small>${c=='Todas'?P.length:P.filter(p=>p.cat==c).length}</small></button>`).join('')};
 const grid=document.getElementById('grid');
-const drawGrid=()=>{grid.innerHTML=P.filter(p=>cur=='Todas'||p.cat==cur).map((p,i)=>`<article class="card" style="animation-delay:${i*45}ms"><button class="ph" data-id="${p.id}" aria-label="Ver ${p.t}"><span class="bdg${/Últimas/.test(BADGE[p.id])?' hot':''}">${BADGE[p.id]||''}</span><span class="trk">${p.img.map((m,k)=>`<img loading="lazy" src="img/${m}.jpg" alt="${p.t}${k?' foto '+(k+1):''}" class="${m.startsWith('s_')?'st':''}" style="object-position:center ${p.pos||'center'}">`).join('')}</span>${p.img.length>1?`<span class="dots">${p.img.map((m,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}<span class="go">${ic('arr')}</span></button><div class="meta"><div><span class="cat">${p.cat}</span><h3>${p.t}</h3></div><div class="pr">${short(p.p)}<small>${p.u?'c/u':'COP'}</small></div></div><div class="act"><a class="q" href="${wa(`Hola Christina, me interesa: ${p.t} (${money(p.p)}${p.u?' c/u':''}). ¿Sigue disponible?`)}" target="_blank" rel="noopener">${ic('wa')}Preguntar</a><button class="v" data-id="${p.id}">Ver detalles</button></div></article>`).join('')};
+const drawGrid=()=>{grid.innerHTML=P.filter(p=>cur=='Todas'||p.cat==cur).map((p,i)=>`<article class="card" style="animation-delay:${i*45}ms"><button class="ph" data-id="${p.id}" aria-label="Ver ${p.t}"><span class="bdg${/única/.test(BADGE[p.id])?' hot':''}">${BADGE[p.id]||''}</span><span class="trk">${p.img.map((m,k)=>`<img loading="lazy" src="img/${m}.jpg" alt="${p.t}${k?' foto '+(k+1):''}" class="${m.startsWith('s_')?'st':''}" style="object-position:center ${p.pos||'center'}">`).join('')}</span>${p.img.length>1?`<span class="dots">${p.img.map((m,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}<span class="go">${ic('arr')}</span></button><div class="meta"><div><span class="cat">${p.cat}</span><h3>${p.t}</h3></div><div class="pr">${short(p.p)}<small>${p.u?'c/u':'COP'}</small></div></div><div class="act"><a class="q" href="${wa(`Hola Christina, me interesa: ${p.t} (${money(p.p)}${p.u?' c/u':''}). ¿Sigue disponible?`)}" target="_blank" rel="noopener">${ic('wa')}Preguntar</a><button class="v" data-id="${p.id}">Ver detalles</button></div></article>`).join('')};
 drawChips();drawGrid();
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;drawChips();drawGrid()});
 
@@ -391,16 +407,20 @@ const nav=document.getElementById('nav');
 
 const unf=document.getElementById('unf'),ubox=document.getElementById('ubox'),umat=document.getElementById('umat'),ucols=[...umat.children];
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let up=0,ut=0;
-const lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a,b)=>Math.min(b,Math.max(a,x));
-const utick=()=>{const r=unf.getBoundingClientRect();ut=cl(-r.top/(r.height-innerHeight),0,1);up+=(ut-up)*.12;
- const a=cl(up/.15,0,1),b=cl((up-.15)/.85,0,1);
- ubox.style.width=lerp(90,100,a)+'vw';ubox.style.height=lerp(84,100,a)+'svh';ubox.style.borderRadius=lerp(40,0,a)+'px';ubox.style.clipPath=`inset(0 round ${lerp(40,0,a)}px)`;
+const lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a,b)=>Math.min(b,Math.max(a,x)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const lpct=document.getElementById('lpct'),lbar=document.getElementById('lbar');
+const draw=up=>{const a=cl(up/.2,0,1),b=ease(cl((up-.1)/.9,0,1));
+ ubox.style.width=lerp(88,100,a)+'vw';ubox.style.height=lerp(84,100,a)+'svh';const r=lerp(36,0,a);ubox.style.borderRadius=r+'px';ubox.style.clipPath=`inset(0 round ${r}px)`;
  umat.style.transform=`translateX(${lerp(-18,-4,b)}vw) translateZ(${lerp(-800,0,b)}px) rotateX(${lerp(25,4,b)}deg) rotateY(${lerp(-45,-8,b)}deg) rotateZ(${lerp(15,2,b)}deg)`;
  const ys=[[0,-40],[-40,10],[0,-40],[-30,20]];ucols.forEach((c,i)=>c.style.transform=`translateY(${lerp(ys[i][0],ys[i][1],b)}%)`);
- if(Math.abs(ut-up)>.0005)requestAnimationFrame(utick);else uq=0};
-let uq=0;const ukick=()=>{if(!uq){uq=1;requestAnimationFrame(utick)}};
-if(!rm){addEventListener('scroll',ukick,{passive:true});addEventListener('resize',ukick);ukick()}else{umat.style.transform='rotateX(4deg) rotateY(-8deg) rotateZ(2deg)'}
+ lpct.textContent=Math.round(up*100);lbar.style.transform=`scaleX(${up})`};
+let loaded=document.readyState=='complete';addEventListener('load',()=>loaded=true);
+const finish=()=>{if(unf.classList.contains('out'))return;unf.classList.add('out');document.body.classList.remove('lock');setTimeout(()=>unf.remove(),1100)};
+if(rm||sessionStorage.getItem('hs-seen')){unf.remove()}else{
+ sessionStorage.setItem('hs-seen','1');document.body.classList.add('lock');
+ const D=3600,t0=performance.now(),cap=t0+D+2500;
+ const tick=now=>{const p=cl((now-t0)/D,0,1);draw(loaded?p:Math.min(p,.92));if(p<1||(!loaded&&now<cap))requestAnimationFrame(tick);else{draw(1);setTimeout(finish,450)}};
+ requestAnimationFrame(tick);unf.addEventListener('click',finish)}
 
 const mbar=document.getElementById('mbar');new IntersectionObserver(([e])=>mbar.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector('.hero .ctas'));
 if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const l=new Lenis({lerp:.1,prevent:n=>!!n.closest('#stage,dialog')});const f=t=>{l.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href');if(t.length>1&&document.querySelector(t)){e.preventDefault();l.scrollTo(t,{offset:-76})}}))}
