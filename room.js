@@ -6,12 +6,12 @@ if(THREE.ColorManagement)THREE.ColorManagement.legacyMode=false;
 const T=THREE,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R=new T.WebGLRenderer({antialias:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
-R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
 stage.prepend(R.domElement);
-const S=new T.Scene();S.background=new T.Color('#e9dfcf');S.fog=new T.Fog('#e9dfcf',14,26);
-if(T.RoomEnvironment){const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture}
+const S=new T.Scene();S.background=new T.Color('#15120f');S.fog=new T.Fog('#15120f',12,24);
+if(T.RoomEnvironment){const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;S.environmentIntensity=.35}
 const cam=new T.PerspectiveCamera(42,1,.1,60);cam.position.set(7.5,4.6,8.5);
-const ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.target.set(0,1.2,-.6);ctl.maxPolarAngle=Math.PI*.49;ctl.minDistance=2.5;ctl.maxDistance=15;ctl.autoRotate=!rm;ctl.autoRotateSpeed=.35;
+const ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.target.set(0,1.2,-.6);ctl.maxPolarAngle=Math.PI*.56;ctl.minDistance=2.5;ctl.maxDistance=15;ctl.autoRotate=!rm;ctl.autoRotateSpeed=.35;
 
 const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.6,metalness:0,...o});
 const wood=M('#4a1f0c',{roughness:.4}),burl=M('#a8682a',{roughness:.4}),dark=M('#2a170c',{roughness:.5});
@@ -24,10 +24,10 @@ const box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(a,b,h,s=32,n=1,o=false)=>new T.
 const bowl=(r,h,flip)=>{const p=[];for(let i=0;i<=14;i++){const t=i/14;p.push(new T.Vector2(Math.sin(t*Math.PI/2)*r,(flip?1:-1)*Math.cos(t*Math.PI/2)*h))}return new T.LatheGeometry(p,40)};
 
 /* room */
-const fl=document.createElement('canvas');fl.width=fl.height=512;{const c=fl.getContext('2d');for(let i=0;i<16;i++){c.fillStyle=`hsl(26,40%,${26+((i*37)%7)}%)`;c.fillRect(0,i*32,512,32);c.fillStyle='rgba(0,0,0,.18)';c.fillRect(0,i*32,512,1.5);for(let k=0;k<3;k++){c.fillRect(((i*97+k*173)%512),i*32,1.5,32)}}}
+const fl=document.createElement('canvas');fl.width=fl.height=512;{const c=fl.getContext('2d');for(let i=0;i<16;i++){c.fillStyle=`hsl(24,34%,${15+((i*37)%6)}%)`;c.fillRect(0,i*32,512,32);c.fillStyle='rgba(0,0,0,.18)';c.fillRect(0,i*32,512,1.5);for(let k=0;k<3;k++){c.fillRect(((i*97+k*173)%512),i*32,1.5,32)}}}
 const ft=new T.CanvasTexture(fl);ft.wrapS=ft.wrapT=T.RepeatWrapping;ft.repeat.set(3,3);ft.encoding=T.sRGBEncoding;
 add(new T.PlaneGeometry(14,10),M('#fff',{map:ft,roughness:.55}),0,0,0).rotation.x=-Math.PI/2;
-const wallM=M('#efe6d6',{roughness:.95});
+const wallM=M('#3b332b',{roughness:.95});
 add(new T.PlaneGeometry(14,4),wallM,0,2,-4.5);
 add(new T.PlaneGeometry(10,4),wallM,-7,2,.5).rotation.y=Math.PI/2;
 add(box(14,.12,.04),M('#fbf6ec'),0,.06,-4.47);
@@ -37,8 +37,8 @@ const rt=new T.CanvasTexture(rug);rt.encoding=T.sRGBEncoding;
 add(new T.PlaneGeometry(4.6,3.2),M('#fff',{map:rt,roughness:1}),0,.005,0).rotation.x=-Math.PI/2;
 
 /* lights */
-S.add(new T.HemisphereLight('#fff6e8','#8a6a4a',.35));
-const sun=new T.DirectionalLight('#ffe9c9',1.1);sun.position.set(6,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9});sun.shadow.bias=-.0005;S.add(sun);
+S.add(new T.HemisphereLight('#ffe8c8','#2a1d12',.22));
+const sun=new T.DirectionalLight('#ffd9a8',.55);sun.position.set(6,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9});sun.shadow.bias=-.0005;S.add(sun);
 
 const G={};// group per piece
 const grp=(id,x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);S.add(g);G[id]=g;return g};
@@ -64,7 +64,7 @@ const chandelier=(id,x,z)=>{const g=grp(id,x,3.05,z);
  add(new T.SphereGeometry(.05,12,12),bronze,0,-.33,0,g);
  for(let i=0;i<6;i++){const a=i/6*Math.PI*2,r=.7;const arm=new T.Mesh(new T.TorusGeometry(.18,.025,8,16,Math.PI),bronze);arm.position.set(Math.cos(a)*.5,.05,Math.sin(a)*.5);arm.rotation.y=-a;g.add(arm);
   const cup=add(bowl(.17,.13),alab,Math.cos(a)*r,.2,Math.sin(a)*r,g)}
- const l=new T.PointLight('#ffb35c',1.3,6,2);l.position.set(0,-.1,0);g.add(l)};
+ const l=new T.PointLight('#ffb35c',2.6,8,2);l.position.set(0,-.1,0);g.add(l)};
 chandelier('alabastro',0,0);
 chandelier('alabastro2',-4.6,1.3);
 
@@ -126,10 +126,19 @@ const spots=[['comedor','Comedor 12 puestos',0,1.05,0,[4.2,3.2,4.6],[0,.8,0]],['
 const names=Object.fromEntries((window.PIECES||[]).map(p=>[p.id,p.t]));
 const hs=spots.map(([id,l,x,y,z])=>{const b=document.createElement('button');b.className='hs';b.innerHTML='<i></i><span></span>';b.querySelector('span').textContent=l;b.setAttribute('aria-label','Ver '+(names[id]||l));b.addEventListener('click',e=>{e.stopPropagation();window.openPiece&&window.openPiece(id)});stage.appendChild(b);return{b,v:new T.Vector3(x,y,z)}});
 let fly=null;
-const goTo=i=>{const s=spots[i];ctl.autoRotate=false;fly={p:new T.Vector3(...s[5]),t:new T.Vector3(...s[6])};[...tourEl.children].forEach((c,k)=>c.classList.toggle('on',k==i+1))};
+const VIEW0=[new T.Vector3(7.5,4.6,8.5),new T.Vector3(0,1.2,-.6)];
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+// camera for a piece: from the room's viewing side, slightly above, at a framing distance
+const viewFor=s=>{const t=new T.Vector3(s[2],s[3],s[4]);const eye=new T.Vector3(0,1.7,3.2);const d=t.clone().sub(eye);d.y=0;if(d.lengthSq()<.01)d.set(0,0,-1);d.normalize();
+ const dist=s[0]=='comedor'?5:(s[0]=='mosaico'?3.6:(['bar','espejo'].includes(s[0])?3.8:2.8));
+ const p=t.clone().addScaledVector(d,-dist);p.y=Math.max(1.5,t.y+(t.y>2?-0.25:0.9));
+ p.x=Math.max(-6.3,Math.min(6.6,p.x));p.z=Math.max(-4,Math.min(7,p.z));return[p,t]};
+const flyTo=(p,t)=>{ctl.autoRotate=false;ctl.enabled=false;fly={p0:cam.position.clone(),t0:ctl.target.clone(),p,t,s:performance.now(),d:1300};loop()};
+const ovEl=document.querySelector('.ov');const mark=k=>{[...tourEl.children].forEach((c,j)=>c.classList.toggle('on',j==k));if(ovEl)ovEl.classList.toggle('min',k>0);const b=tourEl.children[k];if(b)tourEl.scrollTo({left:b.offsetLeft-tourEl.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})};
+const goTo=i=>{const[p,t]=viewFor(spots[i]);flyTo(p,t);mark(i+1)};
 tourEl.innerHTML='<button class="on">Vista general</button>'+spots.map(s=>`<button>${s[1]}</button>`).join('');
-[...tourEl.children].forEach((b,k)=>b.addEventListener('click',()=>{if(!k){fly={p:new T.Vector3(7.5,4.6,8.5),t:new T.Vector3(0,1.2,-.6)};ctl.autoRotate=!rm;[...tourEl.children].forEach((c,j)=>c.classList.toggle('on',j==0))}else goTo(k-1)}));
-ctl.addEventListener('start',()=>{fly=null;ctl.autoRotate=false});
+[...tourEl.children].forEach((b,k)=>b.addEventListener('click',e=>{e.stopPropagation();if(!k){flyTo(VIEW0[0].clone(),VIEW0[1].clone());mark(0);setTimeout(()=>ctl.autoRotate=!rm,1400)}else goTo(k-1)}));
+ctl.addEventListener('start',()=>{ctl.autoRotate=false;if(ovEl)ovEl.classList.add('min')});
 
 /* click on model */
 const ray=new T.Raycaster(),mp=new T.Vector2();let down=null;
@@ -140,12 +149,12 @@ R.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-dow
 /* loop */
 const v=new T.Vector3();let vis=true;
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop()}).observe(stage);
-const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?55:42;cam.updateProjectionMatrix()};
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?58:42;if(w<600)cam.setViewOffset(w,h,0,h*.2,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix()};
 new ResizeObserver(size).observe(stage);size();
 let raf=0;
 function loop(){cancelAnimationFrame(raf);if(!vis)return;raf=requestAnimationFrame(loop);
- if(fly){cam.position.lerp(fly.p,.06);ctl.target.lerp(fly.t,.06);if(cam.position.distanceTo(fly.p)<.02)fly=null}
- ctl.update();R.render(S,cam);
+ if(fly){const k=eio(Math.min(1,(performance.now()-fly.s)/fly.d));cam.position.lerpVectors(fly.p0,fly.p,k);ctl.target.lerpVectors(fly.t0,fly.t,k);cam.lookAt(ctl.target);if(k>=1){fly=null;ctl.enabled=true;ctl.minDistance=Math.min(2.5,cam.position.distanceTo(ctl.target)*.8)}}
+ if(!fly)ctl.update();R.render(S,cam);
  const w=stage.clientWidth,h=stage.clientHeight;
  const pts=hs.map(o=>{v.copy(o.v).project(cam);return{o,x:(v.x*.5+.5)*w,y:(-v.y*.5+.5)*h,z:v.z,d:cam.position.distanceTo(o.v),ok:v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1}}).sort((a,b)=>a.d-b.d);
  const shown=[];pts.forEach(p=>{const {b}=p.o;b.style.left=p.x+'px';b.style.top=p.y+'px';const hit=shown.some(q=>Math.abs(q.x-p.x)<170&&Math.abs(q.y-p.y)<44);b.classList.toggle('off',!p.ok||p.d>13.5);b.classList.toggle('dot',hit);if(p.ok&&!hit)shown.push(p)})}

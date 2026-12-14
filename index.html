@@ -7,8 +7,8 @@
 <meta name="claude:search" content="Catálogo web de una venta privada de muebles y piezas de hogar en Bogotá: comedor, mueble bar, lámparas de alabastro y vitral, espejo y piezas de servicio. Se filtra por categoría, se abre cada pieza con fotos, medidas y precio, y se pregunta por WhatsApp. Estilo editorial en crema, verde bosque y dorado, como una tienda en línea o lookbook.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/400-italic.css">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#F3EEE6,#15140F);--card:light-dark(#FBF8F3,#1F1D17);--ink:light-dark(#1B1A17,#F1EBDF);--soft:light-dark(#5E584E,#C2B9A8);--mut:light-dark(#857D70,#958C7C);
+:root{color-scheme:dark;
+--bg:light-dark(#F3EEE6,#0F0E0C);--card:light-dark(#FBF8F3,#181612);--ink:light-dark(#1B1A17,#F1EBDF);--soft:light-dark(#5E584E,#C2B9A8);--mut:light-dark(#857D70,#958C7C);
 --line:light-dark(rgba(27,26,23,.12),rgba(241,235,223,.12));--forest:light-dark(#1E3B30,#2B5443);--brass:#D9B77E;--gold:light-dark(#8A6630,#D9B77E);--r:22px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -134,6 +134,34 @@ body.lock{overflow:hidden}
 .ldr small{display:none}
 .skip{position:absolute;right:20px;top:-60vh;display:none}
 .unf .scr{display:none}
+
+
+/* 3D home */
+.ov .sm{display:none}@media(max-width:720px){.ov .sm{display:inline}.ov .lg{display:none}}
+.ov{transition:max-width .5s,padding .5s}.ov p,.ov .ctas{transition:opacity .3s}
+.ov.min{max-width:300px;padding:16px 20px}.ov.min p,.ov.min .ctas,.ov.min .eyb{display:none}.ov.min .hh{font-size:24px}
+@media(max-width:720px){.ov.min{right:auto;bottom:66px;max-width:70%}.ov.min .hh{font-size:20px}}
+
+.home3d{padding:0 clamp(8px,1.4vw,18px) clamp(18px,3vw,36px)}
+.home3d .stage{height:calc(100svh - 123px);min-height:560px;border-radius:clamp(18px,2vw,28px);border:0}
+.home3d .hint{left:auto;right:16px;top:16px;background:rgba(251,248,243,.78);backdrop-filter:blur(8px)}
+.ov{position:absolute;left:clamp(14px,3vw,40px);top:clamp(14px,3vw,40px);z-index:5;max-width:min(520px,calc(100% - 28px));padding:clamp(20px,2.6vw,34px);border-radius:22px;background:color-mix(in srgb,#FBF8F3 80%,transparent);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.6);box-shadow:0 20px 60px rgba(40,30,15,.14);color:#1B1A17;animation:up .9s .2s cubic-bezier(.2,.8,.2,1) both}
+.ov .eyb{color:#857D70;margin-bottom:12px}
+.ov .hh{font-size:clamp(34px,4.2vw,60px);margin:0;color:#1B1A17}
+.ov .hl{color:#8A6630}
+.ov p{color:#5E584E;margin:12px 0 0;font-size:16px}
+.ov .ctas{margin-top:20px}
+.ov .btn.ghost{border-color:rgba(27,26,23,.18);color:#1B1A17}
+.home3d .tour{position:absolute;left:0;right:0;bottom:0;z-index:5;margin:0;padding:14px clamp(14px,3vw,40px);background:linear-gradient(transparent,rgba(40,30,15,.18))}
+.home3d .tour button{background:rgba(251,248,243,.86);backdrop-filter:blur(8px);color:#1B1A17;border-color:transparent}
+.home3d .tour button.on{background:#1E3B30;color:#F3EEE6}
+@media(max-width:720px){
+ .home3d .stage{height:calc(100svh - 123px);min-height:600px}
+ .ov{left:10px;right:10px;top:auto;bottom:66px;max-width:none;padding:18px 18px 16px}
+ .ov .eyb{display:none}.ov .hh{font-size:32px}.ov p{font-size:14px;margin-top:8px}
+ .ov .ctas{margin-top:14px;flex-wrap:nowrap}.ov .btn{min-height:44px;padding:0 14px;font-size:14px;flex:1}
+ .home3d .hint{display:none}
+}
 
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
@@ -286,6 +314,41 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes clip{from{clip-path:inset(100% 0 0 0 round 22px)}to{clip-path:inset(0 0 0 0 round 22px)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 html,body{overflow-x:clip}
+
+/* dark soft premium */
+body{background:var(--bg)}
+.strip{background:#0A0908;border-bottom:1px solid rgba(241,235,223,.06)}
+nav{background:color-mix(in srgb,#0F0E0C 70%,transparent)}
+.btn.wa{background:#F1EBDF;color:#14120F}.btn.wa svg{color:#1E7F4A}
+.btn.ghost{border-color:rgba(241,235,223,.22);color:#F1EBDF}
+.btn{border-radius:10px;font-weight:500;letter-spacing:.02em}
+.home3d{padding:0}
+.home3d .stage{border-radius:0;height:calc(100svh - 111px);background:#15120F}
+.ov{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#F1EBDF;top:auto;bottom:96px;left:max(5vw,20px);max-width:600px;padding:0;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.home3d .stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(120% 90% at 70% 35%,transparent 40%,rgba(10,9,8,.55)),linear-gradient(90deg,rgba(10,9,8,.72),transparent 55%)}
+.ov .eyb{color:rgba(241,235,223,.6)}
+.ov .hh{color:#F7F2E8;font-size:clamp(40px,5.6vw,84px)}
+.ov .hl{color:#E2C48E}
+.ov p{color:rgba(241,235,223,.75);max-width:440px}
+.ov .btn.ghost{border-color:rgba(241,235,223,.3);color:#F1EBDF}
+.ov.min{background:none}
+.home3d .hint{background:rgba(20,18,15,.6);color:rgba(241,235,223,.8);border:1px solid rgba(241,235,223,.12)}
+.home3d .tour{background:linear-gradient(transparent,rgba(10,9,8,.7))}
+.home3d .tour button{background:rgba(241,235,223,.08);color:#F1EBDF;border:1px solid rgba(241,235,223,.14);backdrop-filter:blur(10px)}
+.home3d .tour button.on{background:#F1EBDF;color:#14120F}
+.hs{background:rgba(20,18,15,.62)!important;color:#F1EBDF!important;border:1px solid rgba(241,235,223,.16)!important;backdrop-filter:blur(10px)}
+.chips button[aria-pressed=true]{background:#F1EBDF;color:#14120F;border-color:#F1EBDF}
+.card .act .q{background:#F1EBDF;color:#14120F}.card .act .q svg{color:#1E7F4A}
+.card .ph,.collage button{background:#181612}
+.card .trk img.st{background:radial-gradient(#2A251F,#15130F)}
+.marq{border-color:rgba(241,235,223,.08)}
+.visit{background:#141F19}
+.bdg{background:rgba(15,14,12,.7);color:#F1EBDF;backdrop-filter:blur(8px)}
+.bdg.hot{background:#F1EBDF;color:#14120F}
+.mbar{background:rgba(20,18,15,.82);border-color:rgba(241,235,223,.12)}
+.mbar .tel{color:#F1EBDF;border-color:rgba(241,235,223,.22)}
+dialog{background:#14120F;color:#F1EBDF}
+@media(max-width:720px){.ov{left:18px;right:18px;bottom:74px;max-width:none}.ov .hh{font-size:38px}.home3d .stage::after{background:linear-gradient(transparent 35%,rgba(10,9,8,.85) 80%)}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 </head>
@@ -294,44 +357,34 @@ html,body{overflow-x:clip}
 <div class="strip">Colección privada · <b>piezas únicas</b></div>
 <nav id="nav"><div class="wrap">
  <a class="logo" href="#top"><b>Home</b> Sale</a>
- <div class="links"><a href="#sala">Sala 3D</a><a href="#piezas">Piezas</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a></div>
+ <div class="links"><a href="#piezas">Piezas</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a></div>
  <a class="btn wa" id="navwa" href="#"><svg class="i"><use href="#wa"/></svg><span>WhatsApp</span></a>
 </div></nav>
 
 <section class="unf" id="unf" aria-label="Galería de las piezas"><div class="stick"><div class="box" id="ubox"><div class="persp"><div class="mat" id="umat"><div class="col"><img src="img/s_p18.jpg" alt=""><img src="img/s_p07.jpg" alt=""><img src="img/s_p17.jpg" alt=""><img src="img/s_p05.jpg" alt=""><img src="img/s_p12.jpg" alt=""><img src="img/s_p18.jpg" alt=""><img src="img/s_p07.jpg" alt=""><img src="img/s_p17.jpg" alt=""><img src="img/s_p05.jpg" alt=""><img src="img/s_p12.jpg" alt=""></div><div class="col"><img src="img/p08.jpg" alt=""><img src="img/p16.jpg" alt=""><img src="img/bar1.jpg" alt=""><img src="img/p13.jpg" alt=""><img src="img/p04.jpg" alt=""><img src="img/p08.jpg" alt=""><img src="img/p16.jpg" alt=""><img src="img/bar1.jpg" alt=""><img src="img/p13.jpg" alt=""><img src="img/p04.jpg" alt=""></div><div class="col"><img src="img/s_p15.jpg" alt=""><img src="img/s_p03.jpg" alt=""><img src="img/s_p14.jpg" alt=""><img src="img/s_p02.jpg" alt=""><img src="img/s_p15.jpg" alt=""><img src="img/s_p03.jpg" alt=""><img src="img/s_p14.jpg" alt=""><img src="img/s_p02.jpg" alt=""></div><div class="col"><img src="img/bar3.jpg" alt=""><img src="img/p01.jpg" alt=""><img src="img/p10.jpg" alt=""><img src="img/bar2.jpg" alt=""><img src="img/bar3.jpg" alt=""><img src="img/p01.jpg" alt=""><img src="img/p10.jpg" alt=""><img src="img/bar2.jpg" alt=""></div></div></div><div class="shade"></div><div class="cap"><span class="eyb" style="justify-content:center">Home Sale · Bogotá</span><h1 class="ih">Una colección <span class="hl serif">de piezas únicas</span></h1><p>Reunida durante años: granadillo, alabastro, vitral y hojilla de oro.</p><div class="ldr"><span id="lpct">0</span><i><b id="lbar"></b></i><small>Abriendo la colección</small></div><button class="skip" id="lskip">Entrar</button></div></div></div></section>
-<header class="hero" id="top"><div class="wrap">
- <div>
-  <span class="eyb">Colección privada · Bogotá</span>
-  <h2 class="hh">Piezas de colección <span class="hl serif">para tu hogar</span></h2>
-  <p class="lead">Una colección reunida durante años en una casa de Bogotá: comedor en granadillo, lámparas de alabastro y vitral, espejo en hojilla de oro y piezas de servicio. Cada una es única y su precio es negociable.</p>
-  <div class="ctas"><a class="btn wa" id="herowa" href="#"><svg class="i"><use href="#wa"/></svg>Escribir a Christina</a><a class="btn ghost" href="#piezas">Ver piezas y precios</a></div>
-  <a class="lnk" href="#sala">o recórrelas en una sala 3D →</a>
-  <div class="stats"><div><b>12</b><span>piezas</span></div><div><b>6</b><span>categorías</span></div><div><b>$300 mil</b><span>desde</span></div></div>
- </div>
- <div class="collage" id="collage"></div>
-</div></header>
 
+<section class="home3d" id="top"><span id="sala"></span>
+ <div class="stage" id="stage"><div class="load" id="load">Preparando la sala…</div><span class="hint">Arrastra para girar · toca una pieza</span>
+  <div class="ov"><span class="eyb">Colección privada · Bogotá</span><h1 class="hh">Recorre la colección <span class="hl serif">en 3D</span></h1><p>Doce piezas únicas reunidas durante años. Gira la sala, toca una pieza y mira sus fotos y su precio.</p><div class="ctas"><a class="btn wa" id="herowa" href="#"><svg class="i"><use href="#wa"/></svg><span class="lg">Escribir a Christina</span><span class="sm">WhatsApp</span></a><a class="btn ghost" href="#piezas"><span class="lg">Ver piezas y precios</span><span class="sm">Ver piezas</span></a></div></div>
+  <div class="tour" id="tour"></div>
+ </div>
+</section>
 <div class="marq" aria-hidden="true"><div><span>Granadillo</span><span>Alabastro</span><span>Vitral</span><span>Hojilla de oro</span><span>Bronce</span><span>Acero</span><span>Piedra y mosaico</span><span>Granadillo</span><span>Alabastro</span><span>Vitral</span><span>Hojilla de oro</span><span>Bronce</span><span>Acero</span><span>Piedra y mosaico</span></div></div>
 <section class="band" id="piezas"><div class="wrap">
  <div class="head rv"><div><span class="eyb">01 · Colección</span><h2>Lo que está <span class="hl serif">en venta</span></h2><p>Toca una pieza para ver fotos, medidas y precio, o pregúntale a Christina directo por WhatsApp.</p></div></div>
  <div class="chips" id="chips" role="toolbar" aria-label="Filtrar por categoría"></div>
  <div class="grid" id="grid" style="margin-top:26px"></div>
 </div></section>
-<section class="band room" id="sala"><div class="wrap">
- <div class="head rv"><div><span class="eyb">02 · Sala virtual</span><h2>Recorre la sala <span class="hl serif">en 3D</span></h2><p>Gira la sala, acércate y toca una pieza para ver su ficha. Los modelos son representaciones; las fotos reales están en cada ficha.</p></div></div>
- <div class="stage rv" id="stage"><div class="load" id="load">Cargando la sala…</div><span class="hint">Arrastra para girar · pellizca o rueda para acercar</span></div>
- <div class="tour" id="tour"></div>
-</div></section>
 
 <section class="band" id="precios" style="padding-top:0"><div class="wrap">
- <div class="head rv"><div><span class="eyb">03 · Precios</span><h2>Lista de <span class="hl serif">precios</span></h2></div></div>
+ <div class="head rv"><div><span class="eyb">02 · Precios</span><h2>Lista de <span class="hl serif">precios</span></h2></div></div>
  <div class="list rv" id="list"></div>
  <p class="note">Valores en pesos colombianos. Todos los precios son negociables.</p>
 </div></section>
 
 <section class="band visit" id="contacto"><div class="wrap">
  <div>
-  <span class="eyb">04 · Contacto</span><h2>¿Te gustó <span class="hl serif">alguna pieza?</span></h2>
+  <span class="eyb">03 · Contacto</span><h2>¿Te gustó <span class="hl serif">alguna pieza?</span></h2>
   <p>Escríbele a Christina para separarla, negociar el precio o agendar una visita y verla en persona en Bogotá.</p>
   <div class="who"><div class="av">CL</div><div><b>Christina León</b><span>+57 310 840 3201</span></div></div>
   <div class="ctas"><a class="btn gold" id="visitwa" href="#"><svg class="i"><use href="#wa"/></svg>Escribir por WhatsApp</a></div>
@@ -372,7 +425,7 @@ for(const id of ['navwa','herowa','mwa'])document.getElementById(id).href=wa(hi)
 document.getElementById('visitwa').href=wa('Hola Christina, vi el catálogo Home Sale y me gustaría agendar una visita.');
 
 const col=[['comedor','Comedor de 12 puestos'],['alabastro','Alabastro y bronce'],['vitral-techo','Vitral']];
-document.getElementById('collage').innerHTML=col.map(([id,l])=>{const x=P.find(p=>p.id==id);return `<button data-id="${id}" aria-label="Ver ${x.t}"><img src="img/${x.img[0]}.jpg" alt="${x.t}"><span class="tag">${l}</span></button>`}).join('');
+if(document.getElementById('collage'))document.getElementById('collage').innerHTML=col.map(([id,l])=>{const x=P.find(p=>p.id==id);return `<button data-id="${id}" aria-label="Ver ${x.t}"><img src="img/${x.img[0]}.jpg" alt="${x.t}"><span class="tag">${l}</span></button>`}).join('');
 
 let cur='Todas';
 const chips=document.getElementById('chips');
@@ -422,7 +475,7 @@ if(rm||sessionStorage.getItem('hs-seen')){unf.remove()}else{
  const tick=now=>{const p=cl((now-t0)/D,0,1);draw(loaded?p:Math.min(p,.92));if(p<1||(!loaded&&now<cap))requestAnimationFrame(tick);else{draw(1);setTimeout(finish,450)}};
  requestAnimationFrame(tick);unf.addEventListener('click',finish)}
 
-const mbar=document.getElementById('mbar');new IntersectionObserver(([e])=>mbar.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector('.hero .ctas'));
+const mbar=document.getElementById('mbar');new IntersectionObserver(([e])=>mbar.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector('.ov .ctas'));
 if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const l=new Lenis({lerp:.1,prevent:n=>!!n.closest('#stage,dialog')});const f=t=>{l.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href');if(t.length>1&&document.querySelector(t)){e.preventDefault();l.scrollTo(t,{offset:-76})}}))}
 
 document.addEventListener('scroll',e=>{const t=e.target;if(!t.classList||!t.classList.contains('trk'))return;const i=Math.round(t.scrollLeft/t.clientWidth);t.parentNode.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k==i))},true);
