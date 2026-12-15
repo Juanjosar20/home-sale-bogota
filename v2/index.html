@@ -89,6 +89,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;op
 /* ---------- SALA 3D (bloque) ---------- */
 .sala{padding:clamp(80px,10vw,140px) 0 0;border-top:1px solid var(--ln)}
 .sala .sh p{color:var(--t2);max-width:380px;margin:0;font-size:14px}
+@media(max-width:760px){.sala .sh{flex-direction:column;align-items:flex-start;gap:14px}}
 
 /* ---------- NAV ---------- */
 .strip{position:relative;z-index:61;text-align:center;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);padding:10px 12px;border-bottom:1px solid var(--ln)}
@@ -321,7 +322,7 @@ dialog[open]::backdrop{animation:bf 400ms var(--out) both}@keyframes bf{from{opa
 </div></section>
 
 <section class="sala" id="sala"><div class="wrap">
- <div class="sh"><div><span class="lbl">03 · La sala</span><h2>Recórrela <em>en 3D</em></h2></div><p>Arrastra para girar y toca una pieza para ver su ficha. Abajo puedes saltar directo a cada una.</p></div></div>
+ <div class="sh"><div><span class="lbl">03 · La sala</span><h2>Recórrela <em>en 3D</em></h2></div><p>Toca un punto o usa las flechas para ir de pieza en pieza; la cámara te lleva hasta ella. Arrastra para girar.</p></div></div>
  <div class="hero"><div class="stage" id="stage"><div class="load" id="load">Preparando la sala</div><span class="hint">Arrastra para girar · toca una pieza</span></div>
   <div class="ov" id="ov"></div>
   <div class="tour" id="tour"></div></div>
