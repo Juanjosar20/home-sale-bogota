@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond/300-italic.css">
 <link rel="preload" as="image" href="../img/a_comedor.jpg">
+<meta property="og:image" content="https://juanjosar20.github.io/home-sale-bogota/img/a_comedor.jpg">
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <style>
 :root{color-scheme:dark;
@@ -42,23 +43,52 @@ h2 em,h1 em{font-style:italic;color:var(--gold2)}
 /* grain */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* ---------- INTRO: relevo de 12 ---------- */
-.intro{position:fixed;inset:0;z-index:250;background:var(--bg);display:grid;place-items:center;cursor:pointer}
-.intro .frame{position:absolute;left:50%;top:50%;width:min(62vw,380px);height:calc(min(62vw,380px) * 1.25);transform:translate(-50%,-54%);overflow:hidden;background:var(--s1)}
-.intro .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.1)}
-.intro .frame img.in{clip-path:inset(0 0 0 0);transform:scale(1);transition:clip-path var(--d,300ms) cubic-bezier(.65,0,.35,1),transform calc(var(--d,300ms) * 3) var(--slow)}
-.intro .meta{position:absolute;left:50%;top:50%;width:min(62vw,380px);transform:translate(-50%,calc(-54% + min(62vw,380px) * 1.25 / 2 + 18px));display:flex;justify-content:space-between;align-items:baseline;transition:opacity .4s}
-.intro .ttl{font-family:var(--serif);font-size:15px;font-style:italic;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
-.intro .cnt{font-size:11px;letter-spacing:.14em;color:var(--t2);font-variant-numeric:tabular-nums;display:flex;gap:6px}
-.intro .odo{display:inline-block;height:1.2em;overflow:hidden;vertical-align:top}
-.intro .odo span{display:block;transition:transform .22s var(--out)}
-.intro .brand{position:absolute;left:0;right:0;top:max(28px,6svh);text-align:center;transition:opacity .4s}
-.intro .brand b{font-family:var(--serif);font-weight:300;font-size:22px;letter-spacing:.02em}
-.intro .skip{position:absolute;bottom:max(24px,4svh);left:0;right:0;text-align:center}
-.intro.grow .meta,.intro.grow .brand,.intro.grow .skip{opacity:0}
-.intro.grow .frame{transition:width 1100ms var(--io),height 1100ms var(--io),transform 1100ms var(--io),top 1100ms var(--io),left 1100ms var(--io)}
-.intro.full .frame{width:100vw;height:100svh;transform:translate(-50%,-50%)}
-.intro.out{opacity:0;transition:opacity .7s var(--out);pointer-events:none}
+/* ---------- INTRO: galería que se despliega (v1, adaptada de 21st.dev 3D Parallax Unfurling Gallery) ---------- */
+.unf{position:fixed;inset:0;z-index:250;height:100svh;background:var(--bg);display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:transform 1.1s var(--io),visibility 0s 1.1s}
+.unf.out{transform:translateY(-100%);visibility:hidden}
+.unf .box{contain:paint;position:relative;width:88vw;height:84svh;border-radius:24px;overflow:hidden;clip-path:inset(0 round 24px);isolation:isolate;background:var(--s1);display:grid;place-items:center}
+.unf .persp{position:absolute;inset:0;display:grid;place-items:center;perspective:1000px;overflow:hidden}
+.unf .mat{display:flex;gap:16px;width:120vw;height:160vh;justify-content:center;align-items:center;will-change:transform}
+.unf .col{display:flex;flex-direction:column;gap:16px;width:22vw;min-width:150px;will-change:transform}
+.unf .col img{width:100%;height:clamp(220px,32vw,440px);object-fit:cover;border-radius:2px}
+.unf .shade{position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 120px 160px -40px var(--bg),inset 0 -120px 160px -40px var(--bg),inset 160px 0 160px -60px var(--bg),inset -160px 0 160px -60px var(--bg)}
+.unf .cap{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:140px 20px 8svh;background:linear-gradient(transparent,rgba(18,16,14,.94) 55%);text-align:center}
+.unf .cap>*{animation:up 1s var(--out) both}.unf .cap>*:nth-child(2){animation-delay:.12s}.unf .cap>*:nth-child(3){animation-delay:.24s}.unf .cap>*:nth-child(4){animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.unf .cap .lbl{display:block;color:var(--t2);margin-bottom:16px}
+.unf .cap h2{font-size:clamp(44px,6.6vw,96px);line-height:.95;letter-spacing:-.02em}
+.unf .cap p{color:var(--t2);margin:14px auto 0;max-width:520px;font-size:15px}
+.ldr{display:flex;align-items:center;gap:14px;justify-content:center;margin:26px auto 0;max-width:320px}
+.ldr span{font-variant-numeric:tabular-nums;color:var(--gold2);min-width:3ch;text-align:right;font-size:13px}
+.ldr span::after{content:"%"}
+.ldr i{flex:1;height:1px;background:var(--ln2);position:relative;overflow:hidden}
+.ldr b{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+@media(max-width:560px){.unf .box{width:94vw;height:86svh}.unf .col{min-width:120px}.unf .col img{height:210px}}
+
+/* ---------- HERO FOTO ---------- */
+.top{position:relative;height:calc(100svh - 101px);min-height:560px;overflow:hidden;background:var(--s1)}
+.top .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s var(--out)}
+.top .sl.on{opacity:1}
+.top .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s linear}
+.top .sl.on img{transform:scale(1)}
+.top::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(18,16,14,.86) 0%,rgba(18,16,14,.5) 38%,transparent 70%),linear-gradient(0deg,rgba(18,16,14,.9) 0%,transparent 45%)}
+.top .tx{position:absolute;z-index:2;left:var(--px);right:var(--px);bottom:clamp(40px,8svh,96px);max-width:720px}
+.top .tx .lbl{display:block;margin-bottom:16px;color:var(--t2)}
+.top h1{font-size:clamp(52px,8vw,124px);line-height:.9;letter-spacing:-.025em}
+.top .tx p{margin:20px 0 28px;color:var(--t2);max-width:440px;font-size:15px}
+.top .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.top .now{position:absolute;z-index:2;right:var(--px);bottom:clamp(40px,8svh,96px);text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.top .now button{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--tx);border-bottom:1px solid var(--ln2);padding-bottom:2px;transition:border-color .3s}
+.top .now button:hover{border-color:var(--tx)}
+.top .now .lbl{font-variant-numeric:tabular-nums;color:var(--t2)}
+.top .pb{display:flex;gap:6px}.top .pb i{width:28px;height:1.5px;background:var(--ln2);position:relative;overflow:hidden}
+.top .pb i.on::after{content:"";position:absolute;inset:0;background:var(--tx);transform-origin:left;animation:pb 6s linear forwards}
+@keyframes pb{from{transform:scaleX(0)}}
+@media(max-width:760px){.top .now{left:var(--px);right:auto;top:20px;bottom:auto;align-items:flex-start;text-align:left}.top .now button{font-size:16px}}
+
+/* ---------- SALA 3D (bloque) ---------- */
+.sala{padding:clamp(80px,10vw,140px) 0 0;border-top:1px solid var(--ln)}
+.sala .sh p{color:var(--t2);max-width:380px;margin:0;font-size:14px}
 
 /* ---------- NAV ---------- */
 .strip{position:relative;z-index:61;text-align:center;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);padding:10px 12px;border-bottom:1px solid var(--ln)}
@@ -74,14 +104,14 @@ nav .btn{height:40px;padding:0 18px;font-size:13px}
 @media(max-width:760px){nav .links{display:none}nav .btn span{display:none}nav .btn{width:40px;padding:0}}
 
 /* ---------- HERO 3D ---------- */
-.hero{position:relative;height:calc(100svh - 101px);min-height:520px}
+.hero{position:relative;height:min(86svh,860px);min-height:520px}
 .stage{position:absolute;inset:0;overflow:hidden;background:#15120f}
 .stage canvas{display:block;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
 .stage canvas:active{cursor:grabbing}
-.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(18,16,14,.82) 0%,rgba(18,16,14,.55) 32%,transparent 62%),linear-gradient(180deg,rgba(18,16,14,.35) 0%,transparent 22%,transparent 45%,rgba(18,16,14,.88) 100%),radial-gradient(120% 80% at 50% 40%,transparent 55%,rgba(10,9,8,.55))}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(18,16,14,.35) 0%,transparent 22%,transparent 45%,rgba(18,16,14,.88) 100%),radial-gradient(120% 80% at 50% 40%,transparent 55%,rgba(10,9,8,.55))}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--t3);font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:opacity .6s}
 .hint{position:absolute;right:var(--px);top:20px;z-index:4;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3)}
-.ov{position:absolute;left:var(--px);right:var(--px);bottom:96px;z-index:4;max-width:680px;pointer-events:none;transition:opacity .6s var(--out),transform .6s var(--out)}
+.ov{position:absolute;left:var(--px);top:24px;z-index:4;pointer-events:none;transition:opacity .6s var(--out),transform .6s var(--out)}
 .ov>*{pointer-events:auto}
 .ov .lbl{display:block;margin-bottom:16px;color:var(--t2)}
 .ov h1{font-size:clamp(48px,7.4vw,112px);line-height:.92;letter-spacing:-.02em}
@@ -99,13 +129,13 @@ nav .btn{height:40px;padding:0 18px;font-size:13px}
 .hs i::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--gold2);animation:pulse 2.4s infinite}
 @keyframes pulse{50%{transform:scale(.55);opacity:.6}}
 .hs.off{opacity:0;pointer-events:none}.hs.dot span{display:none}.hs.dot{padding:0 5px}
-@media(max-width:600px){.hs span{display:none}.hs{padding:0 5px}.ov{bottom:84px}.hint{display:none}}
+@media(max-width:600px){.hs span{display:none}.hs{padding:0 5px}.hint{display:none}}
 /* title reveal by words */
 .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .wd>span{display:inline-block;transform:translateY(105%) rotate(3deg);transform-origin:left bottom;transition:transform 1200ms var(--out)}
 .shown .wd>span{transform:none}
 .fade{opacity:0;transform:translateY(12px);transition:opacity 800ms var(--out),transform 800ms var(--out)}
-.shown .fade{opacity:1;transform:none}
+.shown .fade,.shown.fade{opacity:1;transform:none}
 
 /* ---------- MANIFIESTO ---------- */
 .mani{padding:clamp(96px,14vw,180px) 0 clamp(72px,10vw,140px)}
@@ -252,30 +282,25 @@ dialog[open]::backdrop{animation:bf 400ms var(--out) both}@keyframes bf{from{opa
 </style>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true">
- <div class="brand"><b>Home Sale</b></div>
- <div class="frame" id="ifr"></div>
- <div class="meta"><span class="ttl" id="ittl"></span><span class="cnt"><span class="odo" id="iodo"></span><span>/ 12</span></span></div>
- <div class="skip lbl">Toca para entrar</div>
-</div>
+<section class="unf" id="unf" aria-hidden="true"><div class="box" id="ubox"><div class="persp"><div class="mat" id="umat"><div class="col"><img src="../img/a_comedor.jpg" alt=""><img src="../img/a_vitral-mesa.jpg" alt=""><img src="../img/a_samovares.jpg" alt=""><img src="../img/a_plafon.jpg" alt=""><img src="../img/a_comedor.jpg" alt=""><img src="../img/a_vitral-mesa.jpg" alt=""><img src="../img/a_samovares.jpg" alt=""><img src="../img/a_plafon.jpg" alt=""></div><div class="col"><img src="../img/a_alabastro.jpg" alt=""><img src="../img/a_espejo.jpg" alt=""><img src="../img/a_bar.jpg" alt=""><img src="../img/a_mosaico.jpg" alt=""><img src="../img/a_alabastro.jpg" alt=""><img src="../img/a_espejo.jpg" alt=""><img src="../img/a_bar.jpg" alt=""><img src="../img/a_mosaico.jpg" alt=""></div><div class="col"><img src="../img/a_vitral-techo.jpg" alt=""><img src="../img/a_bandejas.jpg" alt=""><img src="../img/a_colgante.jpg" alt=""><img src="../img/a_vitral-piso.jpg" alt=""><img src="../img/a_vitral-techo.jpg" alt=""><img src="../img/a_bandejas.jpg" alt=""><img src="../img/a_colgante.jpg" alt=""><img src="../img/a_vitral-piso.jpg" alt=""></div><div class="col"><img src="../img/a_bar.jpg" alt=""><img src="../img/a_plafon.jpg" alt=""><img src="../img/a_comedor.jpg" alt=""><img src="../img/a_vitral-mesa.jpg" alt=""><img src="../img/a_bar.jpg" alt=""><img src="../img/a_plafon.jpg" alt=""><img src="../img/a_comedor.jpg" alt=""><img src="../img/a_vitral-mesa.jpg" alt=""></div></div></div><div class="shade"></div><div class="cap"><span class="lbl">Home Sale · Bogotá</span><h2>Doce piezas de <em>colección</em></h2><p>Granadillo, alabastro, vitral y hojilla de oro. Una venta privada.</p><div class="ldr"><span id="lpct">0</span><i><b id="lbar"></b></i></div></div></div></section>
 
 <div class="mbar" id="mbar"><a class="btn pri" id="mwa" href="#"><svg class="i"><use href="#wa"/></svg>Consultar a Christina</a></div>
 <div class="strip">Venta privada de colección · <b>precios especiales</b></div>
 <nav id="nav"><div class="wrap">
  <a class="logo" href="#top">Home <i>Sale</i></a>
- <div class="links"><a href="#coleccion">Colección</a><a href="#materiales">Materiales</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a></div>
+ <div class="links"><a href="#coleccion">Colección</a><a href="#sala">Sala 3D</a><a href="#materiales">Materiales</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a></div>
  <a class="btn pri" id="navwa" href="#"><svg class="i"><use href="#wa"/></svg><span>Consultar</span></a>
 </div></nav>
 
-<section class="hero" id="top">
- <div class="stage" id="stage"><div class="load" id="load">Preparando la sala</div><span class="hint">Arrastra para girar · toca una pieza</span></div>
- <div class="ov" id="ov">
+<section class="top" id="top">
+ <div id="slides"></div>
+ <div class="tx" id="ov2">
   <span class="lbl fade">Venta privada · Bogotá</span>
   <h1 id="h1">Doce piezas de <em>colección</em></h1>
-  <p class="fade">Recorre la sala, toca una pieza y mira su historia, sus medidas y su precio.</p>
-  <div class="ctas fade"><a class="btn pri" href="#coleccion">Ver la colección</a><a class="btn gh" id="herowa" href="#"><svg class="i"><use href="#wa"/></svg>Consultar</a></div>
+  <p class="fade">Granadillo tallado, alabastro, vitral y hojilla de oro. Mira cada pieza, su historia y su precio, y escríbele directo a Christina.</p>
+  <div class="ctas fade"><a class="btn pri" href="#coleccion">Ver la colección</a><a class="btn gh" href="#sala">Recorrer la sala en 3D</a></div>
  </div>
- <div class="tour" id="tour"></div>
+ <div class="now fade"><span class="pb" id="pb"></span><button id="nowb"></button><span class="lbl" id="nowc"></span></div>
 </section>
 
 <section class="mani"><div class="wrap">
@@ -295,8 +320,15 @@ dialog[open]::backdrop{animation:bf 400ms var(--out) both}@keyframes bf{from{opa
  <div class="grid" id="grid"></div>
 </div></section>
 
+<section class="sala" id="sala"><div class="wrap">
+ <div class="sh"><div><span class="lbl">03 · La sala</span><h2>Recórrela <em>en 3D</em></h2></div><p>Arrastra para girar y toca una pieza para ver su ficha. Abajo puedes saltar directo a cada una.</p></div></div>
+ <div class="hero"><div class="stage" id="stage"><div class="load" id="load">Preparando la sala</div><span class="hint">Arrastra para girar · toca una pieza</span></div>
+  <div class="ov" id="ov"></div>
+  <div class="tour" id="tour"></div></div>
+</section>
+
 <section class="steps"><div class="wrap">
- <div class="sh"><div><span class="lbl">03 · Cómo comprar</span><h2>Tres pasos, <em>sin intermediarios</em></h2></div></div>
+ <div class="sh"><div><span class="lbl">04 · Cómo comprar</span><h2>Tres pasos, <em>sin intermediarios</em></h2></div></div>
  <div class="srow">
   <div class="step rv"><b>01</b><h3>Escríbele</h3><p>Pregúntale a Christina por WhatsApp por la pieza que te interesa. El mensaje ya lleva el nombre de la pieza.</p></div>
   <div class="step rv"><b>02</b><h3>Mírala en persona</h3><p>Agenden una visita en Bogotá para verla, medirla y revisar su estado.</p></div>
@@ -305,7 +337,7 @@ dialog[open]::backdrop{animation:bf 400ms var(--out) both}@keyframes bf{from{opa
 </div></section>
 
 <section class="prices" id="precios"><div class="wrap">
- <div class="sh"><div><span class="lbl">04 · Precios</span><h2>Lista de <em>precios</em></h2></div></div>
+ <div class="sh"><div><span class="lbl">05 · Precios</span><h2>Lista de <em>precios</em></h2></div></div>
  <div class="list" id="list"></div>
  <p class="note">Precios especiales de venta privada, en pesos colombianos. Todos son negociables.</p>
 </div></section>
@@ -313,7 +345,7 @@ dialog[open]::backdrop{animation:bf 400ms var(--out) both}@keyframes bf{from{opa
 <section class="contact" id="contacto">
  <div class="bgi"><img src="../img/a_alabastro.jpg" alt="" loading="lazy"></div>
  <div class="wrap" id="cwrap">
-  <span class="lbl">05 · Contacto</span>
+  <span class="lbl">06 · Contacto</span>
   <h2 style="margin-top:20px"><span class="lr"><span>Hablemos</span></span><span class="lr"><span>de <em>la pieza</em></span></span></h2>
   <p>Escríbele a Christina para separar una pieza, negociar el precio o agendar una visita privada en Bogotá.</p>
   <div class="who"><div class="av">CL</div><div><b>Christina León</b><span>+57 310 840 3201</span></div></div>
@@ -358,14 +390,14 @@ const short=n=>n>=1e6?'$'+(n/1e6).toLocaleString('es-CO')+' M':'$'+(n/1e3)+' mil
 const ic=id=>`<svg class="i"><use href="#${id}"/></svg>`;
 const ask=p=>wa(`Hola Christina, vi el catálogo Home Sale y me interesa la pieza N.º ${p.n}: ${p.t} (${money(p.p)}${p.u?' c/u':''}). ¿Sigue disponible?`);
 const hi=wa('Hola Christina, vi el catálogo Home Sale y quiero más información.');
-['navwa','herowa','mwa','visitwa'].forEach(id=>document.getElementById(id).href=hi);
+['navwa','mwa','visitwa'].forEach(id=>{const e=document.getElementById(id);if(e)e.href=hi});
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=(els,cb,opt={threshold:.15,rootMargin:'0px 0px -8% 0px'})=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cb(e.target);o.unobserve(e.target)}}),opt);els.forEach(el=>o.observe(el))};
 
 /* título por palabras */
 const h1=document.getElementById('h1');
 h1.innerHTML=h1.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter(x=>x&&x.trim()).map((w,i)=>`<span class="wd"><span style="transition-delay:${i*60}ms">${w}</span></span>`).join(' ');
-const showHero=()=>document.getElementById('ov').classList.add('shown');
+const showHero=()=>{document.getElementById('ov2').classList.add('shown');document.querySelector('.top .now').classList.add('shown');document.querySelector('.top').classList.add('shown')};
 
 /* manifiesto palabra por palabra con el scroll */
 const mt=document.getElementById('mtxt');mt.innerHTML=mt.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
@@ -426,33 +458,43 @@ const mbar=document.getElementById('mbar');new IntersectionObserver(([e])=>mbar.
 if(window.Lenis&&!rm){const l=new Lenis({duration:1.2,prevent:n=>!!n.closest('#stage,dialog,.trk,.mrow,.tabs,.tour')});window.__lenis=l;const f=t=>{l.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f);
  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href');if(t.length>1&&document.querySelector(t)){e.preventDefault();l.scrollTo(t,{offset:-64})}}))}
 
-/* INTRO: relevo de las 12 ambientaciones */
-const intro=document.getElementById('intro');
-const ORDER=['comedor','alabastro','bar','vitral-techo','espejo','plafon','mosaico','vitral-mesa','colgante','vitral-piso','samovares','bandejas'];
-const startHero=()=>setTimeout(showHero,120);
-if(rm||sessionStorage.getItem('hs2-seen')||new URLSearchParams(location.search).has('nointro')){intro.remove();startHero()}else{
+/* HERO: ambientaciones en fundido lento */
+const HS=['comedor','alabastro','vitral-techo','espejo','bar'].map(id=>P.find(p=>p.id==id));
+const sl=document.getElementById('slides'),pb=document.getElementById('pb'),nowb=document.getElementById('nowb'),nowc=document.getElementById('nowc');
+sl.innerHTML=HS.map((p,i)=>`<div class="sl${i?'':' on'}"><img src="${IMG}a_${p.id}.jpg" alt="${p.t}, ambientación ilustrativa" ${i?'loading="lazy"':'fetchpriority="high"'}></div>`).join('');
+pb.innerHTML=HS.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+let hk=0;const setNow=()=>{nowb.textContent=HS[hk].t;nowc.textContent=`N.º ${HS[hk].n} · ${short(HS[hk].p)}`};setNow();
+nowb.addEventListener('click',()=>open(HS[hk].id));
+const slides=[...sl.children],bars=[...pb.children];
+const nextSlide=()=>{slides[hk].classList.remove('on');bars[hk].classList.remove('on');hk=(hk+1)%HS.length;slides[hk].classList.add('on');void bars[hk].offsetWidth;bars[hk].classList.add('on');setNow()};
+let heroTimer=null;const startSlides=()=>{if(!rm&&!heroTimer)heroTimer=setInterval(nextSlide,6000)};
+
+/* SALA 3D: se carga cuando te acercas */
+let roomOn=false;const loadRoom=()=>{if(roomOn)return;roomOn=true;const srcs=['https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js','https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js','https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js','../room.js'];
+ const nx=i=>{if(i>=srcs.length)return;const sc=document.createElement('script');sc.src=srcs[i];sc.onload=()=>nx(i+1);document.body.appendChild(sc)};nx(0)};
+io([document.getElementById('sala')],loadRoom,{rootMargin:'600px 0px'});
+addEventListener('load',()=>setTimeout(loadRoom,2500));if(document.readyState=='complete')setTimeout(loadRoom,2500);
+
+/* INTRO: galería que se despliega con las 12 ambientaciones (versión 1) */
+const unf=document.getElementById('unf');
+const startHero=()=>{setTimeout(showHero,250);startSlides()};
+if(rm||sessionStorage.getItem('hs2-seen')||new URLSearchParams(location.search).has('nointro')){unf.remove();startHero()}else{
  sessionStorage.setItem('hs2-seen','1');document.body.classList.add('lock');window.__lenis?.stop();
- const fr=document.getElementById('ifr'),odo=document.getElementById('iodo'),ttl=document.getElementById('ittl');
- const items=ORDER.map(id=>P.find(p=>p.id==id));
- odo.innerHTML=items.map((_,i)=>`<span>${String(i+1).padStart(2,'0')}</span>`).join('');
- const imgs=items.map(p=>{const im=new Image();im.src=IMG+'a_'+p.id+'.jpg';im.alt='';fr.appendChild(im);return im});
- let done=false;const T=[];const at=(ms,fn)=>T.push(setTimeout(fn,ms));
- const show=(i,d)=>{const im=imgs[i];im.style.setProperty('--d',d+'ms');im.style.zIndex=i+1;requestAnimationFrame(()=>im.classList.add('in'));odo.querySelectorAll('span').forEach(s=>s.style.transform=`translateY(${-100*i}%)`);ttl.textContent=items[i].t};
- const finish=()=>{if(done)return;done=true;T.forEach(clearTimeout);intro.classList.add('out');document.body.classList.remove('lock');window.__lenis?.start();startHero();setTimeout(()=>intro.remove(),800)};
- const run=()=>{
-  at(300,()=>show(0,900));
-  let t=1300;for(let i=1;i<12;i++){const gap=Math.round(220-(i-1)*10);at(t,()=>show(i,300));t+=gap+60}
-  // vuelve al comedor arriba de todo
-  at(t+150,()=>{const im=imgs[0];im.classList.remove('in');im.style.transition='none';im.style.zIndex=20;requestAnimationFrame(()=>{im.style.transition='';show(0,500)})});
-  at(t+850,()=>{intro.classList.add('grow');requestAnimationFrame(()=>intro.classList.add('full'))});
-  at(t+2050,finish)};
- const first=imgs[0];(first.complete?Promise.resolve():new Promise(r=>{first.onload=r;first.onerror=r;setTimeout(r,2500)})).then(run);
- intro.addEventListener('click',finish)}
+ const ubox=document.getElementById('ubox'),umat=document.getElementById('umat'),ucols=[...umat.children],lpct=document.getElementById('lpct'),lbar=document.getElementById('lbar');
+ const lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a,b)=>Math.min(b,Math.max(a,x)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const mob=innerWidth<600;
+ const draw=up=>{const a=cl(up/.25,0,1),b=ease(cl((up-.08)/.92,0,1));
+  ubox.style.width=lerp(mob?94:88,100,a)+'vw';ubox.style.height=lerp(mob?86:84,100,a)+'svh';const rr=lerp(24,0,a);ubox.style.borderRadius=rr+'px';ubox.style.clipPath=`inset(0 round ${rr}px)`;
+  umat.style.transform=`translateX(${lerp(-18,-4,b)}vw) translateZ(${lerp(-800,0,b)}px) rotateX(${lerp(25,4,b)}deg) rotateY(${lerp(-45,-8,b)}deg) rotateZ(${lerp(15,2,b)}deg)`;
+  const ys=[[0,-40],[-40,10],[0,-40],[-30,20]];ucols.forEach((c,i)=>c.style.transform=`translateY(${lerp(ys[i][0],ys[i][1],b)}%)`);
+  lpct.textContent=Math.round(up*100);lbar.style.transform=`scaleX(${up})`};
+ let loaded=document.readyState=='complete';addEventListener('load',()=>loaded=true);
+ let done=false;const finish=()=>{if(done)return;done=true;unf.classList.add('out');document.body.classList.remove('lock');window.__lenis?.start();setTimeout(startHero,350);setTimeout(()=>unf.remove(),1200)};
+ const frz=new URLSearchParams(location.search).get('frz');
+draw(frz?+frz:0);const D=frz?1e9:3800,t0=performance.now(),capT=t0+D+2500;
+ const tick=now=>{if(done||frz)return;const p=cl((now-t0)/D,0,1);draw(loaded?p:Math.min(p,.92));if(p<1||(!loaded&&now<capT))requestAnimationFrame(tick);else{draw(1);setTimeout(finish,500)}};
+ requestAnimationFrame(tick);unf.addEventListener('click',finish)}
 }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
-<script src="../room.js"></script>
 </body>
 </html>
