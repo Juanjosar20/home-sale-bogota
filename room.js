@@ -15,7 +15,7 @@ const ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.targe
 
 const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.6,metalness:0,...o});
 const wood=M('#4a1f0c',{roughness:.4}),burl=M('#a8682a',{roughness:.4}),dark=M('#2a170c',{roughness:.5});
-const blue=M('#cbb894',{roughness:.95}),gold=M('#c9a24a',{metalness:.9,roughness:.28}),bronze=M('#6b4a2a',{metalness:.7,roughness:.4});
+const blue=M('#2c45b8',{roughness:.9}),gold=M('#c9a24a',{metalness:.9,roughness:.28}),bronze=M('#6b4a2a',{metalness:.7,roughness:.4});
 const steel=M('#cfd2d6',{metalness:1,roughness:.18}),iron=M('#24332b',{metalness:.5,roughness:.5});
 const alab=M('#e08a2e',{roughness:.5,emissive:'#d9701a',emissiveIntensity:.55,transparent:true,opacity:.95});
 const alabW=M('#efe6d8',{roughness:.5,emissive:'#f3dcb8',emissiveIntensity:.45});
