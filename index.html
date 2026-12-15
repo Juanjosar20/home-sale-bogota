@@ -363,7 +363,7 @@ dialog{background:#14120F;color:#F1EBDF}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 </head>
 <body>
-<div class="mbar" id="mbar"><a class="btn wa" id="mwa" href="#"><svg class="i"><use href="#wa"/></svg>Escribir por WhatsApp</a><a class="btn tel" href="tel:+573108403201" aria-label="Llamar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div>
+<div class="mbar" id="mbar"><a class="btn wa" id="mwa" href="#"><svg class="i"><use href="#wa"/></svg>Escribir por WhatsApp</a><a class="btn tel" href="tel:+573105504931" aria-label="Llamar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div>
 <div class="strip"><span class="lgs">Venta privada de colección · </span><b>precios especiales</b></div>
 <nav id="nav"><div class="wrap">
  <a class="logo" href="#top"><b>Home</b> Sale</a>
@@ -396,12 +396,12 @@ dialog{background:#14120F;color:#F1EBDF}
  <div>
   <span class="eyb">03 · Contacto</span><h2>¿Te gustó <span class="hl serif">alguna pieza?</span></h2>
   <p>Escribe para separarla, negociar el precio directo o agendar una visita y verla en persona en Bogotá.</p>
-  <div class="who"><div class="av">HS</div><div><b>Venta directa, sin intermediarios</b><span>+57 310 840 3201</span></div></div>
+  <div class="who"><div class="av">HS</div><div><b>Venta directa, sin intermediarios</b><span>+57 310 550 4931</span></div></div>
   <div class="ctas"><a class="btn gold" id="visitwa" href="#"><svg class="i"><use href="#wa"/></svg>Solicitar visita privada</a></div>
  </div>
  <div class="ph"><img src="img/p10.jpg" alt="Lámpara de alabastro y bronce encendida"></div>
 </div></section>
-<footer><div class="wrap"><span>Home Sale · Bogotá</span><span>Venta directa · +57 310 840 3201</span></div></footer>
+<footer><div class="wrap"><span>Home Sale · Bogotá</span><span>Venta directa · +57 310 550 4931</span></div></footer>
 
 <dialog id="dlg" aria-labelledby="dt"><button class="x" id="x" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="dl" id="dl"></div></dialog>
 
@@ -425,7 +425,7 @@ const P=[
 ];
 const BADGE={comedor:'Pieza única',espejo:'Pieza única',mosaico:'Pieza única',plafon:'Pieza única',colgante:'Pieza única','vitral-techo':'Pieza única','vitral-mesa':'Pieza única','vitral-piso':'Pieza única',alabastro:'De colección',bar:'De colección',bandejas:'De colección',samovares:'De colección'};
 const GRP={Comedor:'Muebles',Bar:'Muebles','Decoración':'Muebles','Iluminación':'Iluminación',Vitrales:'Iluminación',Servicio:'Servicio'};const grp=p=>GRP[p.cat]||p.cat;const CATS=['Todas','Muebles','Iluminación','Servicio'];P.forEach((p,i)=>p.n=String(i+1).padStart(2,'0'));
-const WA='https://wa.me/573108403201?text=';
+const WA='https://wa.me/573105504931?text=';
 const wa=m=>WA+encodeURIComponent(m);
 const money=n=>'$'+n.toLocaleString('es-CO');
 const short=n=>n>=1e6?'$'+(n/1e6).toLocaleString('es-CO')+' M':'$'+(n/1e3)+' mil';
@@ -441,7 +441,7 @@ let cur='Todas';
 const chips=document.getElementById('chips');
 const drawChips=()=>{chips.innerHTML=CATS.map(c=>`<button aria-pressed="${c==cur}" data-c="${c}">${c}<small>${c=='Todas'?P.length:P.filter(p=>grp(p)==c).length}</small></button>`).join('')};
 const grid=document.getElementById('grid');
-const drawGrid=()=>{grid.innerHTML=P.filter(p=>cur=='Todas'||grp(p)==cur).map((p,i)=>`<article class="card" style="animation-delay:${i*45}ms"><button class="ph" data-id="${p.id}" aria-label="Ver ${p.t}"><span class="bdg${/única/.test(BADGE[p.id])?' hot':''}">${BADGE[p.id]||''}</span>${p.img[0].startsWith('a_')?'<span class="ai">Ambientación<span class="lgai"> ilustrativa</span></span>':''}<span class="trk">${p.img.map((m,k)=>`<img loading="lazy" src="img/${m}.jpg" alt="${p.t}${k?' foto '+(k+1):''}" class="${m.startsWith('s_')?'st':''}" style="object-position:center ${p.pos||'center'}">`).join('')}</span>${p.img.length>1?`<span class="dots">${p.img.map((m,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}<span class="go">${ic('arr')}</span></button><div class="meta"><div><span class="cat">N.º ${p.n} · ${p.cat}</span><h3>${p.t}</h3></div><div class="pr"><em class="ps">Precio especial</em>${short(p.p)}<small>${p.u?'c/u':'COP'}</small></div></div><div class="act"><a class="q" href="${wa(`Hola, me interesa: ${p.t} (${money(p.p)}${p.u?' c/u':''}). ¿Sigue disponible?`)}" target="_blank" rel="noopener">${ic('wa')}Consultar</a><button class="v" data-id="${p.id}">Ver detalles</button></div></article>`).join('')};
+const drawGrid=()=>{grid.innerHTML=P.filter(p=>cur=='Todas'||grp(p)==cur).map((p,i)=>`<article class="card" style="animation-delay:${i*45}ms"><button class="ph" data-id="${p.id}" aria-label="Ver ${p.t}"><span class="bdg${/única/.test(BADGE[p.id])?' hot':''}">${BADGE[p.id]||''}</span>${p.img[0].startsWith('a_')?'<span class="ai">Ambientación<span class="lgai"> ilustrativa</span></span>':''}<span class="trk">${p.img.map((m,k)=>`<img loading="lazy" src="img/${m}.jpg" alt="${p.t}${k?' foto '+(k+1):''}" class="${m.startsWith('a_')?'':'st'}" style="object-position:center ${p.pos||'center'}">`).join('')}</span>${p.img.length>1?`<span class="dots">${p.img.map((m,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}<span class="go">${ic('arr')}</span></button><div class="meta"><div><span class="cat">N.º ${p.n} · ${p.cat}</span><h3>${p.t}</h3></div><div class="pr"><em class="ps">Precio especial</em>${short(p.p)}<small>${p.u?'c/u':'COP'}</small></div></div><div class="act"><a class="q" href="${wa(`Hola, me interesa: ${p.t} (${money(p.p)}${p.u?' c/u':''}). ¿Sigue disponible?`)}" target="_blank" rel="noopener">${ic('wa')}Consultar</a><button class="v" data-id="${p.id}">Ver detalles</button></div></article>`).join('')};
 drawChips();drawGrid();
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;drawChips();drawGrid()});
 
@@ -454,7 +454,7 @@ const open=id=>{
  <div class="side"><span class="cat">${p.cat} · Precio negociable</span><h3 id="dt">${p.t}</h3>
  <div class="price"><div><span class="ps">Precio especial de venta de colección</span><br><b>${money(p.p)}</b><small class="neg">${p.u?'Por unidad · ':''}Se negocia directo</small></div><span>COP</span></div>${p.ref?`<p class="ref">Pieza similar en tienda: desde <b>${money(p.ref.v)}</b> · <a href="${p.ref.src}" target="_blank" rel="noopener">ver fuente</a></p>`:''}${p.m?`<div class="mnote"><span class="ps">El material</span><p>${p.m}</p></div>`:''}
  <dl class="specs">${p.s.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
- <div class="ctas"><a class="btn wa" href="${wa(`Hola, me interesa: ${p.t} (${money(p.p)}${p.u?' c/u':''}). ¿Sigue disponible?`)}">${ic('wa')}Consultar esta pieza</a><a class="btn dlg-tel" href="tel:+573108403201">Llamar</a></div></div>`;
+ <div class="ctas"><a class="btn wa" href="${wa(`Hola, me interesa: ${p.t} (${money(p.p)}${p.u?' c/u':''}). ¿Sigue disponible?`)}">${ic('wa')}Consultar esta pieza</a><a class="btn dlg-tel" href="tel:+573105504931">Llamar</a></div></div>`;
  dlg.showModal();
  const trk=document.getElementById('trk'),dots=document.getElementById('dots');
  const go=d=>trk.scrollBy({left:d*trk.clientWidth,behavior:'smooth'});
